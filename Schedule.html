@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scedule</title>
+    <style>
+        body {
+     background: linear-gradient(135deg, purple, #51417A);
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+h1 {
+    color: #D6BFFF;
+}
+
+.schedule {
+    background: #F5EDFF;
+    color: #302044;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.schedule p {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid #A783E8;
+}
+    </style>
+</head>
+<body>
+
+<h2>My Daily Schedule </h2>
+<p>Plan your day, one step at a time.</p>
+
+<div class="schedule">
+    <p> 7:00 AM — Morning Routine</p>
+    <p>9:00 AM — Study Time</p>
+    <p> 1:00 PM — Prayer Break</p>
+    <p> 3:00 PM — Rest Time</p>
+    <p> 5:00 PM — Daily Tasks</p>
+</div>
+<script>
+fetch("Backened/get_theme.php")
+.then(response => response.json())
+.then(data => {
+    document.body.style.background =
+        `linear-gradient(to right, #190019, ${data.theme_color})`;
+
+    document.querySelectorAll("button").forEach(button => {
+        button.style.backgroundColor = data.theme_color;
+    });
+})
+.catch(error => console.log("Theme error:", error));
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayers</title>
+    <style>
+        body {
+    background: linear-gradient(135deg, purple, #51417A);
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 25px;
+}
+
+h1 {
+    color: white;
+}
+
+.prayers {
+    background: #F5EDFF;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 400px;
+    box-shadow: 0 5px 15px #100A2040;
+}
+
+.prayers label {
+    display: block;
+    padding: 12px;
+    margin: 8px 0;
+    background: white;
+    border-radius: 8px;
+}
+
+input {
+    accent-color: black;
+    margin-right: 10px;
+}
+
+.prayers p {
+    color: black;
+    margin-top: 20px;
+}
+    </style>
+</head>
+<body>
+    <h1>DAYORA</h1>
+<h2>My Prayer Tracker </h2>
+<p>Stay connected with your prayers.</p>
+
+<div class="prayers">
+    <h3>Today's Prayers</h3>
+
+    <label><input type="checkbox"> Fajr</label>
+    <label><input type="checkbox"> Dhuhr</label>
+    <label><input type="checkbox"> Asr</label>
+    <label><input type="checkbox"> Maghrib</label>
+    <label><input type="checkbox"> Isha</label>
+
+    <p>May your day be filled with peace </p>
+</div>
+<script>
+fetch("Backened/get_theme.php")
+.then(response => response.json())
+.then(data => {
+    document.body.style.background =
+        `linear-gradient(to right, #190019, ${data.theme_color})`;
+
+    document.querySelectorAll("button").forEach(button => {
+        button.style.backgroundColor = data.theme_color;
+    });
+})
+.catch(error => console.log("Theme error:", error));
+</script>
+</body>
+</html>

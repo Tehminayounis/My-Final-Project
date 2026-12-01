@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DayOra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        a{
+            color: inherit;
+            text-decoration: none;
+        }
+       body{
+         background: linear-gradient(to right, black, purple);
+       }
+    
+        
+        .menu{
+            background-color: rgba(0, 0, 0, 0.051);
+            height: 50vh;
+            width: 15%;
+            
+            padding: 20px;
+        }
+        .header{
+            display: flex;
+            justify-content: space-between;
+            padding: 20px ;
+            margin-bottom: 10%;
+         position: sticky;
+         top: 0;
+    background-color: #3c053c;
+        }
+        .header_top{
+            color: white;
+            
+        }
+.header_right {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+.header_right nav {
+    display: flex;
+    gap: 20px;
+}
+.header_right nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+}
+.header_right nav a:hover {
+    color: #DDA0FF;
+}
+        .purplevioletdot{
+        height: 6px;
+        width: 6px;
+        background-color:red ;
+         position: absolute;
+        margin-top:-36px;
+        margin-left:73px;
+        border-radius:50%;
+    }
+    .user-circle {
+    width: 42px;
+    height: 40px;
+    margin-top: -2%;
+    border-radius: 50%;
+    background: var(--theme-color, #51417A);
+    transition: background 0.3s ease;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    border: 2px solid white;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.hero-top {
+    padding: 10px 50px;
+    margin: 20px;
+    border-radius: 15px;
+    background: linear-gradient(to right, #190019, #800080);
+    color: white;
+}
+.hero-content {
+    max-width: 650px;
+    padding: 50px;
+}
+.hero-welcome {
+    color: white;
+    letter-spacing: 2px;
+}
+.hero-top h1 {
+    color: white;
+    font-size: 40px;
+}
+.hero-top h1 span {
+    color: white;
+}
+.hero-description {
+    color: white;
+    line-height: 1.6;
+}
+.hero-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 8px 5px 0 0;
+    background: #A020C0;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.hero-btn:hover {
+    background: white;
+    color: purple;
+}
+.hero-btn2 {
+    border: 1px solid white;
+    background: transparent;
+}
+.hero-btn2:hover {
+    background: #A020C0;
+    color: white;
+}
+    .hero_bottom{
+        margin-top: 10%;
+    }
+    
+
+.footer h3 {
+    color: #eadcff;
+    margin-bottom: 15px;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer a:hover {
+    /* color: #f0c9ff; */
+    color: black;
+    padding-left: 5px;
+}
+.footer{
+    color: white;
+    /* padding: 30px 100px; */
+     padding: 10px 50px;
+    margin: 20px;
+    border-radius: 15px;
+   align-items: center;
+    margin-top:10% ;
+ background: linear-gradient(to right, #190019, #800080);
+}
+.footer_top{
+     display: flex;
+    justify-content: space-between; 
+    align-items: center;  
+}
+.footer_top2{
+    i{
+font-size: 20px;
+    }
+    i:hover{
+        color: black;
+    }
+}
+.footer_top3{
+    i{
+      padding: 5px;
+    font-weight: 30px;
+    font-size: 20px; 
+    }
+    i:hover{
+        color: black;
+    }
+}
+.footer_bottom{
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+}
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    max-width: 800px;
+    margin: auto;
+}
+.card {
+    background: white;
+    color: black;
+    padding: 20px 8px;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 25px;
+    cursor: pointer;
+}
+.card:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+.card p {
+    font-size: 17px;
+    margin: 5px;
+}
+/* Theme colors */
+:root {
+    --theme-color: #800080;
+    --theme-hover: #DDA0FF;
+}
+
+/* Main website sections */
+body {
+    background: linear-gradient(to right, #190019, var(--theme-color));
+}
+
+.header,
+.hero-top,
+.footer {
+    background: linear-gradient(to right, #190019, var(--theme-color));
+}
+
+/* Navigation hover */
+.header_right nav a {
+    transition: 0.3s;
+}
+
+.header_right nav a:hover {
+    color: var(--theme-hover);
+}
+
+/* Buttons */
+.hero-btn,
+button,
+.btn,
+input[type="button"],
+input[type="submit"] {
+    background-color: var(--theme-color);
+    color: white;
+    transition: 0.3s;
+}
+
+.hero-btn:hover,
+button:hover,
+.btn:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover {
+    background-color: var(--theme-hover);
+    color: #190019;
+}
+
+/* Cards remain white */
+.card,
+.card:hover {
+    background: white;
+    color: black;
+}
+
+    </style>
+</head>
+<body>
+    
+        <header class="header">
+        <div class="header_top">
+        <h1>Good Morning,Welcome back</h1>
+       <p>Here's What's happening today, <span id="currentDate"></span></p>
+        </div>
+       <div class="header_right">
+       <div class="nav_logo">
+
+    <nav>
+         <a href="Dashboard.html">Dashboard</a>
+        <a href="Task.html">Tasks</a>
+        <a href="Schedule.html">Schedule</a>
+        <a href="Prayer.html">Prayer</a>
+        <a href="Setting.html">Settings</a> 
+        <div id="userName" class="user-circle"></div>
+    </nav>
+   
+    </div>
+    </header>
+    <div class="hero">
+<section class="hero-top">
+    <div class="hero-content">
+        <p class="hero-welcome">WELCOME TO DAYORA</p>
+        <h1>Plan Your Day,<br>
+            <span>Your Way.</span>
+        </h1>
+        <p class="hero-description">
+            Organize your tasks, manage your time,
+            and build better habits every day.
+        </p>
+        <a href="Task.html" class="hero-btn">Get Started →</a>
+        <a href="dashboard.html" class="hero-btn hero-btn2">Explore More</a>
+        
+</section>
+ </div>
+        <div class="hero_bottom">
+            <div class="cards">
+    <div class="card" onclick="prayer()">Fajr Prayer
+        <p id="p">Completed 0 of 2</p>
+    </div>
+
+    <div class="card" onclick="water()">Water Tracker
+        <p id="w">0 of 8 glasses</p>
+    </div>
+
+    <div class="card" onclick="study()">Study Focus
+        <p id="s">0 of 4 hours</p>
+    </div>
+
+    <div class="card" onclick="mood()">Mood Journal
+        <p id="m">Calm & Focused</p>
+    </div>
+</div>
+        <footer class="footer">
+    <div class="footer_top">
+        <div class="footer_top1">
+            <h2>DAYORA</h2>
+            <br>
+ <p>Plan Your Day, Your Way!</p>
+ </div>
+ <div class="footer_top2">
+    <h2  >Contact</h2>
+   <a href="mailto:tehminayounisqaisrani97@gmail.com"> <i class="fa-regular fa-envelope"></i><p style="margin-top: -20px; margin-left: 30px;">tehminayounisqaisrani97@gmail.com</p></a>
+   <br>
+   <a href=""><i class="fa-solid fa-location-dot"></i><pstyle="margin-top: -20px; margin-left: 30px;>Pakistan</p></a>
+ </div>
+<div class="footer_top3">
+    <h2 >Let's Connect</h2>
+    <a href=" https://www.linkedin.com/in/tehmina-younis-qaisrani-00811343b?utm_source=share_via&utm_content=profile&utm_medium=member_android"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="https://wa.me/03183177183"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="tel:+03183177183"> <i class="fa-solid fa-phone"></i></a>
+</div>
+       </div>
+       <hr style="margin-top: 50px;">
+   <div class="footer_bottom">
+    <p>© 2026 DAYORA | All Rights Reserved</p>
+    </div>
+    
+</footer>
+ <script src="dayora.js"></script>
+ <script>
+
+
+
+
+async function applyTheme() {
+    try {
+        const response = await fetch(
+            "/DAYORA/Backened/get_theme.php"
+        );
+
+        if (!response.ok) {
+            throw new Error("Theme load failed");
+        }
+
+        const data = await response.json();
+        const color = data.theme_color;
+
+        document.documentElement.style.setProperty(
+            "--theme-color", color
+        );
+
+        document.documentElement.style.setProperty(
+            "--theme-hover",
+            "color-mix(in srgb, " + color + ", white 45%)"
+        );
+
+    } catch (error) {
+        console.log("Theme error:", error);
+    }
+}
+
+applyTheme();
+const savedName = sessionStorage.getItem("dayoraName");
+const userName = document.getElementById("userName");
+
+if (savedName && savedName.trim() !== "") {
+    userName.innerText = savedName.trim().charAt(0).toUpperCase();
+    userName.style.display = "flex";
+} else {
+    userName.innerText = "T";
+    userName.style.display = "flex";
+}
+function showCurrentDate() {
+    const today = new Date();
+
+    const options = {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    };
+
+    document.getElementById("currentDate").innerText =
+        today.toLocaleDateString("en-GB", options);
+}
+
+showCurrentDate();
+</script>
+</body>
+</html> 

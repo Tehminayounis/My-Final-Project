@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme</title>
+    <style>
+        body {
+    background: purple;
+    color: white;
+    font-family: Arial;
+    padding: 20px;
+}
+
+h2 {
+    color: #D6BFFF;
+}
+
+select {
+    padding: 10px;
+    border-radius: 8px;
+}
+    </style>
+</head>
+<body>
+    <h2> Choose Theme</h2>
+<label for="themeColor">Choose Your Theme Color:</label>
+<input type="color" id="themeColor" value="#800080"
+       onchange="changeTheme()">
+<p id="colorCode">Selected color: #800080</p>
+<script>
+
+const API = "/DAYORA/Backened/";
+
+async function loadTheme() {
+    try {
+        const response = await fetch(API + "get_theme.php");
+        const data = await response.json();
+
+        document.body.style.backgroundColor = data.theme_color;
+        document.getElementById("themeColor").value = data.theme_color;
+        document.getElementById("colorCode").innerText =
+            "Selected color: " + data.theme_color;
+
+    } catch (error) {
+        alert("Theme load error: " + error.message);
+    }
+}
+
+async function changeTheme() {
+    const color = document.getElementById("themeColor").value;
+
+    document.body.style.backgroundColor = color;
+    document.getElementById("colorCode").innerText =
+        "Selected color: " + color;
+
+    try {
+        const response = await fetch(API + "save_theme.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                theme_color: color
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            alert("Theme save nahi hui: " + (data.message || "Error"));
+        } else {
+            alert("Theme successfully save ho gayi!");
+        }
+
+    } catch (error) {
+        alert("Backend error: " + error.message);
+    }
+}
+
+loadTheme();
+</script>
+
+</body>
+</html>
+
+
+
+
+

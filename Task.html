@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task</title>
+    <style>
+body {
+     background: linear-gradient(135deg, purple, #51417A);
+    color: white;
+    font-family: Arial;
+    padding: 20px;
+}
+
+h1 {
+    color: #D6BFFF;
+}
+
+.tasks {
+    background: #F5EDFF;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+label {
+    display: block;
+    background: white;
+    color: #302044;
+    padding: 13px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+input {
+    accent-color: #9872D1;
+}
+
+.footer {
+    color: #D6BFFF;
+    text-align: center;
+}
+    </style>
+</head>
+<body>
+<h2>My Daily Tasks</h2>
+<p>Small steps, beautiful progress.</p>
+
+<div class="tasks">
+    <label><input type="checkbox"> Complete my prayers</label>
+    <label><input type="checkbox"> Study for one hour</label>
+    <label><input type="checkbox"> Drink enough water</label>
+    <label><input type="checkbox"> Read a book</label>
+</div>
+
+<p class="footer">One day at a time </p> 
+
+<script>
+    
+fetch("Backened/get_theme.php")
+.then(response => response.json())
+.then(data => {
+    document.body.style.background =
+        `linear-gradient(to right, #190019, ${data.theme_color})`;
+
+    document.querySelectorAll("button").forEach(button => {
+        button.style.backgroundColor = data.theme_color;
+    });
+})
+.catch(error => console.log("Theme error:", error));
+
+</script>
+</body>
+</html>

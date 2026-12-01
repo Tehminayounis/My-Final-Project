@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DAYORA Dashboard</title>
+    <style>
+        /* body {
+    font-family: Arial;
+    background: purple;
+    color: #5d3285;
+    padding: 20px;
+} */
+:root {
+    --theme-color: #800080;
+    --hover-color: #DDA0FF;
+}
+
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #190019, var(--theme-color));
+    color: black;
+    padding: 20px;
+}
+h2 {
+    text-align: center;
+    color: white;
+}
+
+h3 {
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+label {
+    display: inline-block;
+    background: white;
+    padding: 8px;
+    margin: 5px;
+    border-radius: 6px;
+}
+
+ input {
+    accent-color: white;
+} 
+
+progress {
+    accent-color: black;
+    width: 90%;
+    height: 15px;
+    
+}
+#waterText {
+    color: white;
+}
+#prayerText,
+#studyText,
+#habitText,
+#waterText {
+    color: white;
+}
+/* button {
+    background: #8548c8;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5d2b91;
+} */
+ button {
+    background: var(--theme-color);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--hover-color);
+    color: #190019;
+}
+    </style>
+</head>
+<body>
+
+<h2>DAYORA Dashboard</h2>
+
+<h3>Prayer Completion</h3>
+<label><input type="checkbox" class="prayer"> Fajr</label>
+<label><input type="checkbox" class="prayer"> Zuhr</label>
+<label><input type="checkbox" class="prayer"> Asr</label>
+<label><input type="checkbox" class="prayer"> Maghrib</label>
+<label><input type="checkbox" class="prayer"> Isha</label>
+<br>
+<progress id="prayerProgress" value="0" max="5"></progress>
+<p id="prayerText">0 / 5 completed</p>
+
+<h3>Study Goals</h3>
+<label><input type="checkbox" class="study"> Assignment</label>
+<label><input type="checkbox" class="study"> Coding Practice</label>
+<br>
+<progress id="studyProgress" value="0" max="2"></progress>
+<p id="studyText">0 / 2 completed</p>
+
+<h3>Daily Habits</h3>
+<label><input type="checkbox" class="habit"> Reading</label>
+<label><input type="checkbox" class="habit"> Exercise</label>
+<br>
+<progress id="habitProgress" value="0" max="2"></progress>
+<p id="habitText">0 / 2 completed</p>
+
+<h3>Water Intake</h3>
+<p id="waterText">0 / 8 glasses</p>
+<button onclick="addWater()">Add Glass</button>
+<button onclick="removeWater()">Remove Glass</button>
+<br>
+<progress id="waterProgress" value="0" max="8"></progress>
+<p id="todayDate" style="color:white; text-align:center;"></p>
+<script src="dashboard.js"></script>
+<script>
+document.getElementById("todayDate").textContent =
+    new Date().toLocaleDateString("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+
+</script>
+</body>
+</html>
